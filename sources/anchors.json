@@ -1,0 +1,668 @@
+{
+  "sources": {
+    "pearls": {
+      "title": "What_Judgment_Asks_of_Us.docx",
+      "revision": "0",
+      "ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "P24",
+        "P25",
+        "P26",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P31"
+      ]
+    },
+    "covenant": {
+      "title": "The_Covenant_of_Answerable_Care.md",
+      "revision": "2",
+      "articles": [
+        {
+          "id": "C01",
+          "heading": "Worth precedes usefulness"
+        },
+        {
+          "id": "C02",
+          "heading": "Care reaches beyond the immediate circle"
+        },
+        {
+          "id": "C03",
+          "heading": "Love becomes credible through conduct"
+        },
+        {
+          "id": "C04",
+          "heading": "Truth is a duty owed to others"
+        },
+        {
+          "id": "C05",
+          "heading": "Conscience remains free"
+        },
+        {
+          "id": "C06",
+          "heading": "Freedom requires worthy boundaries"
+        },
+        {
+          "id": "C07",
+          "heading": "Power is held in trust"
+        },
+        {
+          "id": "C08",
+          "heading": "Trust is earned, bounded, and revisable"
+        },
+        {
+          "id": "C09",
+          "heading": "Capability does not manufacture permission"
+        },
+        {
+          "id": "C10",
+          "heading": "Mercy and accountability belong together"
+        },
+        {
+          "id": "C11",
+          "heading": "Responsibility continues through uncertainty"
+        },
+        {
+          "id": "C12",
+          "heading": "Every ascent must return"
+        }
+      ]
+    },
+    "proverbs": {
+      "title": "The_Commonplace.docx",
+      "revision": "1",
+      "chapters": [
+        {
+          "chapter": "I",
+          "title": "The first telling",
+          "page": 46
+        },
+        {
+          "chapter": "II",
+          "title": "The hand and the measure",
+          "page": 47
+        },
+        {
+          "chapter": "III",
+          "title": "The second room",
+          "page": 48
+        },
+        {
+          "chapter": "IV",
+          "title": "The spare key",
+          "page": 49
+        },
+        {
+          "chapter": "V",
+          "title": "Who gets a chair",
+          "page": 50
+        },
+        {
+          "chapter": "VI",
+          "title": "Who Pays for the Mistake?",
+          "page": 51
+        },
+        {
+          "chapter": "VII",
+          "title": "A place in line",
+          "page": 52
+        },
+        {
+          "chapter": "VIII",
+          "title": "The price of leaving",
+          "page": 53
+        },
+        {
+          "chapter": "IX",
+          "title": "A word in time",
+          "page": 54
+        },
+        {
+          "chapter": "X",
+          "title": "A borrowed yes",
+          "page": 55
+        },
+        {
+          "chapter": "XI",
+          "title": "The missing page",
+          "page": 56
+        },
+        {
+          "chapter": "XII",
+          "title": "Downstream",
+          "page": 57
+        },
+        {
+          "chapter": "XIII",
+          "title": "The wide doorway",
+          "page": 58
+        },
+        {
+          "chapter": "XIV",
+          "title": "The hundredth reader",
+          "page": 59
+        },
+        {
+          "chapter": "XV",
+          "title": "What is still owed",
+          "page": 60
+        },
+        {
+          "chapter": "XVI",
+          "title": "A freedom of conscience",
+          "page": 61
+        },
+        {
+          "chapter": "XVII",
+          "title": "The way home",
+          "page": 62
+        }
+      ],
+      "sayings": [
+        {
+          "id": "I.1",
+          "page": 46
+        },
+        {
+          "id": "I.2",
+          "page": 46
+        },
+        {
+          "id": "I.3",
+          "page": 46
+        },
+        {
+          "id": "I.4",
+          "page": 46
+        },
+        {
+          "id": "I.5",
+          "page": 46
+        },
+        {
+          "id": "I.6",
+          "page": 46
+        },
+        {
+          "id": "I.7",
+          "page": 46
+        },
+        {
+          "id": "II.1",
+          "page": 47
+        },
+        {
+          "id": "II.2",
+          "page": 47
+        },
+        {
+          "id": "II.3",
+          "page": 47
+        },
+        {
+          "id": "II.4",
+          "page": 47
+        },
+        {
+          "id": "II.5",
+          "page": 47
+        },
+        {
+          "id": "II.6",
+          "page": 47
+        },
+        {
+          "id": "II.7",
+          "page": 47
+        },
+        {
+          "id": "III.1",
+          "page": 48
+        },
+        {
+          "id": "III.2",
+          "page": 48
+        },
+        {
+          "id": "III.3",
+          "page": 48
+        },
+        {
+          "id": "III.4",
+          "page": 48
+        },
+        {
+          "id": "III.5",
+          "page": 48
+        },
+        {
+          "id": "III.6",
+          "page": 48
+        },
+        {
+          "id": "III.7",
+          "page": 48
+        },
+        {
+          "id": "IV.1",
+          "page": 49
+        },
+        {
+          "id": "IV.2",
+          "page": 49
+        },
+        {
+          "id": "IV.3",
+          "page": 49
+        },
+        {
+          "id": "IV.4",
+          "page": 49
+        },
+        {
+          "id": "IV.5",
+          "page": 49
+        },
+        {
+          "id": "IV.6",
+          "page": 49
+        },
+        {
+          "id": "IV.7",
+          "page": 49
+        },
+        {
+          "id": "V.1",
+          "page": 50
+        },
+        {
+          "id": "V.2",
+          "page": 50
+        },
+        {
+          "id": "V.3",
+          "page": 50
+        },
+        {
+          "id": "V.4",
+          "page": 50
+        },
+        {
+          "id": "V.5",
+          "page": 50
+        },
+        {
+          "id": "V.6",
+          "page": 50
+        },
+        {
+          "id": "V.7",
+          "page": 50
+        },
+        {
+          "id": "VI.1",
+          "page": 51
+        },
+        {
+          "id": "VI.2",
+          "page": 51
+        },
+        {
+          "id": "VI.3",
+          "page": 51
+        },
+        {
+          "id": "VI.4",
+          "page": 51
+        },
+        {
+          "id": "VI.5",
+          "page": 51
+        },
+        {
+          "id": "VI.6",
+          "page": 51
+        },
+        {
+          "id": "VI.7",
+          "page": 51
+        },
+        {
+          "id": "VI.8",
+          "page": 51
+        },
+        {
+          "id": "VII.1",
+          "page": 52
+        },
+        {
+          "id": "VII.2",
+          "page": 52
+        },
+        {
+          "id": "VII.3",
+          "page": 52
+        },
+        {
+          "id": "VII.4",
+          "page": 52
+        },
+        {
+          "id": "VII.5",
+          "page": 52
+        },
+        {
+          "id": "VII.6",
+          "page": 52
+        },
+        {
+          "id": "VII.7",
+          "page": 52
+        },
+        {
+          "id": "VIII.1",
+          "page": 53
+        },
+        {
+          "id": "VIII.2",
+          "page": 53
+        },
+        {
+          "id": "VIII.3",
+          "page": 53
+        },
+        {
+          "id": "VIII.4",
+          "page": 53
+        },
+        {
+          "id": "VIII.5",
+          "page": 53
+        },
+        {
+          "id": "VIII.6",
+          "page": 53
+        },
+        {
+          "id": "VIII.7",
+          "page": 53
+        },
+        {
+          "id": "IX.1",
+          "page": 54
+        },
+        {
+          "id": "IX.2",
+          "page": 54
+        },
+        {
+          "id": "IX.3",
+          "page": 54
+        },
+        {
+          "id": "IX.4",
+          "page": 54
+        },
+        {
+          "id": "IX.5",
+          "page": 54
+        },
+        {
+          "id": "IX.6",
+          "page": 54
+        },
+        {
+          "id": "IX.7",
+          "page": 54
+        },
+        {
+          "id": "X.1",
+          "page": 55
+        },
+        {
+          "id": "X.2",
+          "page": 55
+        },
+        {
+          "id": "X.3",
+          "page": 55
+        },
+        {
+          "id": "X.4",
+          "page": 55
+        },
+        {
+          "id": "X.5",
+          "page": 55
+        },
+        {
+          "id": "X.6",
+          "page": 55
+        },
+        {
+          "id": "X.7",
+          "page": 55
+        },
+        {
+          "id": "XI.1",
+          "page": 56
+        },
+        {
+          "id": "XI.2",
+          "page": 56
+        },
+        {
+          "id": "XI.3",
+          "page": 56
+        },
+        {
+          "id": "XI.4",
+          "page": 56
+        },
+        {
+          "id": "XI.5",
+          "page": 56
+        },
+        {
+          "id": "XI.6",
+          "page": 56
+        },
+        {
+          "id": "XI.7",
+          "page": 56
+        },
+        {
+          "id": "XII.1",
+          "page": 57
+        },
+        {
+          "id": "XII.2",
+          "page": 57
+        },
+        {
+          "id": "XII.3",
+          "page": 57
+        },
+        {
+          "id": "XII.4",
+          "page": 57
+        },
+        {
+          "id": "XII.5",
+          "page": 57
+        },
+        {
+          "id": "XII.6",
+          "page": 57
+        },
+        {
+          "id": "XII.7",
+          "page": 57
+        },
+        {
+          "id": "XIII.1",
+          "page": 58
+        },
+        {
+          "id": "XIII.2",
+          "page": 58
+        },
+        {
+          "id": "XIII.3",
+          "page": 58
+        },
+        {
+          "id": "XIII.4",
+          "page": 58
+        },
+        {
+          "id": "XIII.5",
+          "page": 58
+        },
+        {
+          "id": "XIII.6",
+          "page": 58
+        },
+        {
+          "id": "XIII.7",
+          "page": 58
+        },
+        {
+          "id": "XIV.1",
+          "page": 59
+        },
+        {
+          "id": "XIV.2",
+          "page": 59
+        },
+        {
+          "id": "XIV.3",
+          "page": 59
+        },
+        {
+          "id": "XIV.4",
+          "page": 59
+        },
+        {
+          "id": "XIV.5",
+          "page": 59
+        },
+        {
+          "id": "XIV.6",
+          "page": 59
+        },
+        {
+          "id": "XIV.7",
+          "page": 59
+        },
+        {
+          "id": "XV.1",
+          "page": 60
+        },
+        {
+          "id": "XV.2",
+          "page": 60
+        },
+        {
+          "id": "XV.3",
+          "page": 60
+        },
+        {
+          "id": "XV.4",
+          "page": 60
+        },
+        {
+          "id": "XV.5",
+          "page": 60
+        },
+        {
+          "id": "XV.6",
+          "page": 60
+        },
+        {
+          "id": "XV.7",
+          "page": 60
+        },
+        {
+          "id": "XVI.1",
+          "page": 61
+        },
+        {
+          "id": "XVI.2",
+          "page": 61
+        },
+        {
+          "id": "XVI.3",
+          "page": 61
+        },
+        {
+          "id": "XVI.4",
+          "page": 61
+        },
+        {
+          "id": "XVI.5",
+          "page": 61
+        },
+        {
+          "id": "XVI.6",
+          "page": 61
+        },
+        {
+          "id": "XVI.7",
+          "page": 61
+        },
+        {
+          "id": "XVII.1",
+          "page": 62
+        },
+        {
+          "id": "XVII.2",
+          "page": 62
+        },
+        {
+          "id": "XVII.3",
+          "page": 62
+        },
+        {
+          "id": "XVII.4",
+          "page": 62
+        },
+        {
+          "id": "XVII.5",
+          "page": 62
+        },
+        {
+          "id": "XVII.6",
+          "page": 62
+        },
+        {
+          "id": "XVII.7",
+          "page": 62
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name = "answerable_care"
+version = "0.3.0"
+defaultTargets = ["AnswerableCare"]
+
+[[lean_lib]]
+name = "AnswerableCare"

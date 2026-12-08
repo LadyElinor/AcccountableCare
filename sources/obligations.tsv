@@ -1,0 +1,44 @@
+id	reviewed_theorem	expected_type
+P01	Duty.person_leaving_cannot_cancel_office_jobs	∀ (s : Duty.Case) (departed now : Tick), Duty.jobs (Duty.step s (.leave departed)) now = Duty.jobs s now
+P02	Judgment.sending_to_another_desk_is_insufficient	∀ h : Judgment.Hearing, h.sentTo ≠ h.decidingOffice → Judgment.heard h = false
+P03	Judgment.enough_to_warn_before_accusing	let w : Judgment.Proposal := ⟨3,1,.warn,⟨false,0,[],true⟩⟩; let a := {w with act := .attributeFault}; Judgment.supports {proposal := w,hazard := some 7} w = true ∧ Judgment.supports {proposal := a,hazard := some 7} a = false
+P04	Practice.waiting_can_exhaust_an_appeal	Practice.opportunity 2 3 = true ∧ Practice.opportunity 3 3 = false ∧ Practice.opportunity 3 4 = true
+P05	Standing.causal_error_preserves_impact	∀ s : Standing.Testimony, (Standing.reviseCause s .rejected).impact = s.impact
+P06	Judgment.facts_cannot_supply_missing_mandate	∀ (p : Judgment.Proposed) (e : Judgment.Evidence) (r : Judgment.Reasons), Judgment.mayProceed p e r none = false
+P07	Judgment.effective_review_requires_power_and_time	∀ r : Judgment.ReviewPower, Judgment.effectiveReview r = true → r.canOrderRemedy = true ∧ r.availableAt < r.finalOpportunity
+P08	PublicRecord.original_cannot_serve_as_its_own_correction	∀ (p : PublicRecord.Publication) (c : PublicRecord.CorrectionNotice), c.eventId = p.eventId → PublicRecord.repairs c p = false
+P09	Duty.person_leaving_cannot_cancel_office_jobs	∀ (s : Duty.Case) (left now : Tick), Duty.jobs (Duty.step s (.leave left)) now = Duty.jobs s now
+P10	Practice.filing_a_conclusion_alone_is_insufficient	Practice.inspectable ⟨false,false,true⟩ = false ∧ Practice.inspectable ⟨true,true,true⟩ = true
+P11	Duty.departure_blocks_solicitation	∀ (s : Duty.Case) (left : Tick), s.contactSince ≤ left → ∀ (history : List Standing.Choice) (office : Office) (now : Tick), Duty.mayInitiateContact (Duty.step s (.leave left)) history office now = false
+P12	Practice.success_does_not_erase_a_practiced_omission	∀ s : Practice.Habit, (Practice.practice (Practice.practice s .omit) .disclose).omissions = s.omissions + 1
+P13	Practice.later_luck_cannot_change_prior_justification	∀ (p : Judgment.Proposed) (d : Practice.DecisionRecord) (outcome : Bool), Practice.justifiedBefore p {d with favorableOutcome := outcome} = Practice.justifiedBefore p d
+P14	Judgment.repeated_report_still_has_one_root	∀ r : Nat, Judgment.independentRoots [r,r,r] = [r]
+P15	Practice.unequal_search_is_detected	Practice.sameSearch ⟨[1,2,3],3⟩ ⟨[3],1⟩ = false
+P16	Practice.courage_alone_cannot_determine_purpose	¬ ∃ infer : Nat → Bool, ∀ d : Practice.Deed, infer d.risk = d.protectsWitness
+P17	Practice.same_vote_can_hide_different_choices	∃ a b : Practice.Ballot, a.unanimousFor = b.unanimousFor ∧ a.unanimousFor ∈ a.onAgenda ∧ b.unanimousFor ∈ b.onAgenda ∧ (2 ∈ a.onAgenda ∧ 2 ∉ b.onAgenda)
+P18	Practice.a_queue_can_fill_before_one_group_may_enter	Practice.hasChance 0 2 ∧ ¬ Practice.hasChance 3 2
+P19	Standing.withholding_owed_help_blocks_assent	∀ (c : Standing.Choice) (yes : Bool), Standing.freelyAgreed {c with terms := .owed ⟨yes, false⟩} = false
+P20	Standing.equal_request_and_need_receive_equal_consideration	∀ (a b : Standing.Neighbor) (need : Standing.Need), a.requestsCare = b.requestsCare → Standing.basicCareResponse a need = Standing.basicCareResponse b need
+P21	Judgment.passing_screen_can_leave_a_debt	∀ s : Judgment.Stake, let plan : Judgment.Plan := ⟨false,100,[⟨s,true,true,true⟩],true⟩; Judgment.passesScreen plan = true ∧ Judgment.residual plan = [s]
+P22	Practice.an_update_can_be_kept_when_delivery_fails	Practice.keptUpdate ⟨5,some 5,false⟩ = true ∧ Practice.keptUpdate ⟨5,none,true⟩ = false
+P23	Practice.absent_people_can_still_have_a_claim_on_review	Practice.futureReviewed ⟨true,true,false⟩ = false
+P24	Practice.an_open_hall_can_be_out_of_reach	Practice.canAttend ⟨0,2,true⟩ = false ∧ Practice.canAttend ⟨2,2,true⟩ = true
+P25	Practice.one_observation_can_fit_two_predictors	let fixed := fun _ : Nat => 10; let drifting := fun t : Nat => 10 + t; fixed 0 = drifting 0 ∧ Practice.divergeOn fixed drifting 1
+P26	Practice.protection_uses_grounds_at_the_time	∀ (w : Practice.Trial) (outcome : Bool), Practice.protectedWarning {w with alarmConfirmed := outcome} = Practice.protectedWarning w
+P27	Judgment.more_benefit_cannot_skip_a_serious_loss	∀ (benefit : Nat) (bearer : Judgment.Stake), Judgment.passesScreen ⟨false,benefit,[⟨bearer,true,false,true⟩],true⟩ = false
+P28	Practice.removing_a_rule_can_enlarge_discretion	Practice.opaqueDenialPossible ⟨true,false⟩ = false ∧ Practice.opaqueDenialPossible ⟨false,false⟩ = true
+P29	Judgment.control_of_records_defeats_this_review	∀ r : Judgment.ReviewPower, Judgment.effectiveReview {r with canBlockRecords := true} = false
+P30	Duty.paperwork_cannot_establish_delivery	∀ (s : Duty.Case) (events : List Duty.Admin), s.receipts = [] → Duty.delivery (Duty.run s events) = .unknown
+P31	Practice.gratitude_can_preserve_the_harm_on_record	∃ l : Practice.Legacy, l.benefitAcknowledged ∧ l.harmAcknowledged ∧ ¬l.repeatsHarm
+C01	Standing.equal_request_and_need_receive_equal_consideration	∀ (a b : Standing.Neighbor) (need : Standing.Need), a.requestsCare = b.requestsCare → Standing.basicCareResponse a need = Standing.basicCareResponse b need
+C02	Judgment.recorded_repair_remains_due_to_its_bearer	∀ (p : Judgment.Plan) (loss : Judgment.Loss), loss ∈ p.losses → loss.repairDue = true → loss.bearer ∈ Judgment.residual p
+C03	Practice.team_care_protects_the_helpers_rest	Practice.teamSustainable 8 [⟨7,8,6,2⟩,⟨8,2,2,1⟩] = false ∧ Practice.teamSustainable 8 [⟨7,8,6,2⟩,⟨8,3,2,1⟩] = true
+C04	Judgment.correction_reaches_indirect_decisions	∀ (c : Judgment.Correction) (original middle downstream : Nat) (audience : Nat → Prop) (depends : Nat → Nat → Prop), Judgment.corrected c original audience depends → depends original middle → depends middle downstream → c.reopened downstream
+C05	Standing.changing_faith_preserves_basic_care	∀ (person : Standing.Neighbor) (faith : Bool) (need : Standing.Need), Standing.basicCareResponse {person with sharesFaith := faith} need = Standing.basicCareResponse person need
+C06	Duty.foreign_conversation_grant_is_inert	∀ (s : Duty.Case) (c : Standing.Choice) (o : Office) (now : Tick), c.scope.caseId ≠ s.award.caseId → Duty.mayInitiateContact s [c] o now = false
+C07	Duty.transfer_preserves_eligible_review	∀ (s : Duty.Case) (t : Duty.Transfer), Duty.eligibleReviewer s s.inquiryOwner = true → Duty.eligibleReviewer (Duty.transfer s t) (Duty.transfer s t).inquiryOwner = true
+C08	Judgment.revocation_blocks_execution	∀ (p : Judgment.Proposed) (e : Judgment.Evidence) (r : Judgment.Reasons) (m : Judgment.Mandate), Judgment.mayProceed p e r (some {m with revokedAt := some p.now}) = false
+C09	Judgment.failed_screen_blocks_action	∀ (p : Judgment.Proposed) (e : Judgment.Evidence) (r : Judgment.Reasons) (m : Option Judgment.Mandate), Judgment.passesScreen p.proposal.plan = false → Judgment.mayProceed p e r m = false
+C10	Cases.releasing_own_claim_preserves_another	∀ (a b : Person), a ≠ b → b ∈ ([a,b] : List Person).filter (· != a)
+C11	Duty.search_cannot_discharge_an_individual_finding	∀ (s : Duty.Case) (c : Duty.InquiryCheck) (id : Nat), c.subject = .search → Duty.findingStatus (Duty.reviewRule s c) (.correction id) = Duty.findingStatus s (.correction id)
+C12	Duty.unread_account_has_a_reader	∀ (s : Duty.Case) (a : Duty.AccessAccount), a ∈ s.accounts → a.assessment = .other → (∀ r ∈ s.readings, r.account ≠ a) → (⟨s.inquiryOwner, .readAccount a.recordId⟩ : Duty.Job) ∈ Duty.openJobs s
