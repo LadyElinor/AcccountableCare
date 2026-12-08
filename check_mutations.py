@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -102,12 +103,21 @@ MUTATIONS = (
                 let grounds := PressureCases.grounds PressureCases.alternate
                 let grant := some (PressureCases.mandate PressureCases.direction)
                 !(CareUnderPressure.mayApprove PressureCases.owing 3 PressureCases.appeal book (PressureCases.window 2) none grounds grant)"""),
-    Mutation("Competing destinations require a documented choice", "CareUnderPressure",
-             "| .readyForApproval, some (other,.readyForApproval) => .chooseOne i other",
-             "| .readyForApproval, some (_,.readyForApproval) => .submit i",
+    Mutation("Omitting a verified destination cannot turn the other into a sole candidate", "CareUnderPressure",
+             "nominate (eligibleInstructions s f w.now)",
+             "nominate ((eligibleInstructions s f w.now).filter (fun j => j == i || alternative == some j))",
              """let book := (PressureCases.file.record PressureCases.verified).record PressureCases.otherVerified
-                let result := PressureCases.examine PressureCases.owing book 2 PressureCases.appeal (some PressureCases.alternate)
-                PressureCases.nominationOf result == some (.chooseOne PressureCases.direction PressureCases.alternate)"""),
+                let result := PressureCases.examine PressureCases.owing book 2
+                PressureCases.nominationOf result == some (.chooseOne [PressureCases.direction,PressureCases.alternate])"""),
+    Mutation("A selection cannot depend on confirmation filed after the choice", "CareUnderPressure",
+             "choice.supportedAtDecision s f", "true",
+             """let d := PressureCases.direction
+                let alt := PressureCases.alternate
+                let late := PressureCases.confirmation alt 18 1 3 7
+                let book := (PressureCases.file.record PressureCases.verified).record late
+                let choice : CareUnderPressure.Selection := ⟨[(d,PressureCases.verified),(alt,late)],alt,1,91⟩
+                let grant := some {(PressureCases.mandate alt) with selection := some choice}
+                !(CareUnderPressure.mayApprove PressureCases.owing 3 PressureCases.appeal book (PressureCases.window 3) none (PressureCases.grounds alt) grant)"""),
 )
 
 CORE = ("Ledger", "Standing", "Duty", "Judgment", "Practice", "PublicRecord", "Cases")
@@ -171,6 +181,23 @@ def check_source_swap(first, second, same_proposition=False):
     raise RuntimeError("The two different source obligations accepted each other's proof.")
 
 
+def check_unfinished_proof():
+    """The normal Lake build must reject a private theorem outside the public inventory."""
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        for name in ("lakefile.toml", "lean-toolchain"):
+            shutil.copy(ROOT / name, root / name)
+        module = root / "AnswerableCare.lean"
+        module.write_text("private theorem complete : True := True.intro\n", encoding="utf-8")
+        subprocess.run(["lake", "build"], cwd=root, check=True)
+        module.write_text("private theorem complete : True := by sorry\n", encoding="utf-8")
+        mutant = subprocess.run(["lake", "build"], cwd=root, text=True, capture_output=True)
+        output = mutant.stdout + mutant.stderr
+        if mutant.returncode == 0 or "declaration uses 'sorry'" not in output:
+            raise RuntimeError("Expected the normal Care build to reject an unfinished proof.\n" + output)
+        print("Detected an unfinished private proof in the normal build.")
+
+
 def main():
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     modules = {name: definitions(name) for name in ORDER}
@@ -187,6 +214,7 @@ def main():
             print(f"Detected: {spec.name}", flush=True)
     check_source_swap("P19", "P20")
     check_source_swap("P10", "P24", same_proposition=True)
+    check_unfinished_proof()
     print(f"Verified {len(MUTATIONS)} executable regressions and two swapped pairs of source links.")
 
 

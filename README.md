@@ -1,6 +1,6 @@
 # Answerable Care in Lean 4
 
-**Version 0.3.0 · Lean 4.19.0**
+**Version 0.4.0 · Lean 4.19.0**
 
 What does an office still owe after the person who reported harm goes home? If the receiving register says that a payment arrived, the office can establish the amount credited. The person alone can volunteer an account of what that payment meant to them. An access problem, an unpaid balance and a defect in the underlying rule each have their own follow-up.
 
@@ -19,9 +19,11 @@ An office owes a person 100 units. The person accepts the award, declines conver
 
 ## Care under pressure
 
-An office owes 100 units. A message directs the office to one destination, an independent source challenges it, and a second destination is verified. At the last useful opportunity, the payer still owns the request for approval and the independent reviewer still owns the objection. If both directions are verified, a documented selection is required to approve one. A report from an unverified source gets a reader. [Logical audit and counterexamples](audit/Care_Under_Pressure.md)
+An office owes 100 units. A message directs the office to one destination, an independent source challenges it, and a second destination is verified. At the last useful opportunity, the payer still owns the request for approval and the independent reviewer still owns the objection. If several instructions cover the unpaid amount and have verified destinations, the payer must document a choice across all of them. Omitting a known destination from the appeal leaves that requirement in place. A report from an unverified source gets a reader. [Logical audit and counterexamples](audit/Care_Under_Pressure.md)
 
-Import `AnswerableCare` to use `AnswerableCare.CareUnderPressure.assess`. The result carries the screening decision, an optional alternate, a nomination, assigned work and the existing case jobs. `mayApprove` rechecks the assessment and applies the judgment rules to the exact payment instruction, reasons, evidence and warrant. The companion file runs these public operations on the shared example award. [Rules](AnswerableCare/CareUnderPressure.lean) · [Worked cases](AnswerableCare/PressureCases.lean) · [Runnable companion](examples/Care_Under_Pressure.lean)
+Import `AnswerableCare` to use `AnswerableCare.CareUnderPressure.assess`. The result carries the primary and optional alternate screens, the nomination from the full route file, assigned work and the existing case jobs. A selection cites one exact confirmation for every eligible instruction. The decision must cover the complete eligible set both at the recorded decision tick and at approval. `mayApprove` rechecks the assessment and applies the judgment rules to the exact payment instruction, reasons, evidence and warrant. The companion file runs these public operations on the shared example award. [Rules](AnswerableCare/CareUnderPressure.lean) · [Worked cases](AnswerableCare/PressureCases.lean) · [Runnable companion](examples/Care_Under_Pressure.lean)
+
+For 0.3 callers, `Nomination.chooseOne` and `Action.selectOne` now carry the full list of eligible instructions. The `Selection.considered` field pairs each instruction with its dated confirmation. Earlier two-destination records need their original evidence before they can substantiate a selection.
 
 ## What the 0.2.0 logical audit changed
 
@@ -58,7 +60,7 @@ python3 verify.py
 python3 check_mutations.py
 ```
 
-The verifier counts the named core theorems and checks their axiom dependencies. The mutation suite checks the original outcomes, weakens one rule at a time and asks Lean to prove that the corresponding outcome changes. It also exchanges two pairs of source links. One pair has different types. The other pair has different subjects whose concrete examples compute to the same proposition.
+GitHub Actions runs both commands on pushes and pull requests. The ordinary Lake build treats warnings as errors. A regression replaces a valid private proof with a placeholder and checks that the build rejects it. The verifier counts the named core theorems and checks their axiom dependencies. The mutation suite checks the original outcomes, weakens one rule at a time and asks Lean to prove that the corresponding outcome changes. It also exchanges two pairs of source links. One pair has different types. The other pair has different subjects whose concrete examples compute to the same proposition.
 
 Two optional cross-project theorems import the actual upstream definitions. The Commonwealth comparison checks the mandate's scope, dates and recorded revocation when the holder and approved proposal match, with its external revocation flag fixed to false. The BAB4L0N comparison covers absent balances and all agreed net amounts. BAB4L0N's optional scalar balance has no representation for competing receipts. Build the pinned revisions listed in the source record, then run the following command. [Cross-project proofs](bridges/Projects.lean)
 

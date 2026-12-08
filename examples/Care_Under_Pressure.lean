@@ -4,7 +4,7 @@ import AnswerableCare
 # Care under pressure
 
 This companion uses the integrated rules and worked cases in Answerable Care
-0.3.0. After `lake build`, run `lake env lean -DwarningAsError=true
+0.4.0. After `lake build`, run `lake env lean -DwarningAsError=true
 examples/Care_Under_Pressure.lean` from the project directory.
 
 An award of 100 is outstanding. The request proposes destination 51. A trusted
@@ -18,7 +18,7 @@ open CareUnderPressure PressureCases
 
 example :
     let book := contested.record otherVerified
-    let result := assess owing 3 appeal book ⟨2,3,3⟩ (some alternate)
+    let result := assess owing 3 appeal book ⟨2,3,3⟩ none
     nominationOf result = some (.submit alternate) ∧
     assigned result 3 (.seekApproval alternate) (.escalateNow 5) ∧
     assigned result 4 (.reviewChallenge objection) (.escalateNow 5) ∧

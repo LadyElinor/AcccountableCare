@@ -1,6 +1,6 @@
 # Logical audit of Care Under Pressure
 
-**December 8, 2026 · Integrated in Answerable Care 0.3.0 · Lean 4.19.0**
+**December 8, 2026 · Revised for Answerable Care 0.4.0 · Lean 4.19.0**
 
 The original companion proved eleven propositions about its chosen rules. Eight additional Lean witnesses reproduced cases in which those rules allowed an unwarranted inference or left work without a responsible office. The fully funded promise calculation and the distinction between warning and attribution survived the audit. [Original counterexamples](pressure-0.2-counterexamples.lean.inc) · [Revised rules](../AnswerableCare/CareUnderPressure.lean) · [Worked cases](../AnswerableCare/PressureCases.lean)
 
@@ -23,11 +23,17 @@ A tip from an unverified source gets an independent reader. The tip alone cannot
 
 The amount of a shortfall is an accounting consequence under stated assumptions. With 100 available, 80 promised from the same fund and 30 diverted before replenishment, ten units are uncovered. Two allocations of the remaining 70 can leave different people ten units short. Establishing who went without help, what someone knew, or who intended deception requires additional evidence. [Allocation witnesses](../AnswerableCare/PressureCases.lean)
 
+## Decision records in 0.4.0
+
+The earlier assessment considered the requested payment and a caller-supplied alternate. A file containing two valid confirmations could produce a single nomination when the caller omitted either destination. The current rule enumerates every confirmed instruction in the file and screens it against the outstanding balance, current authorities, known origins and unresolved challenges. Duplicate confirmations and their filing order leave the candidate list unchanged. With multiple eligible instructions the payer must record a selection covering the entire list. The caller can still suggest an unverified alternative for follow-up.
+
+The earlier rule also accepted a choice dated tick 1 for a destination whose first confirmation was filed at tick 3. A selection now pairs each instruction with an exact retained confirmation. Approval reconstructs the eligible set at the decision tick and checks every cited confirmation against that record. Filing at the decision tick can qualify when the authenticated selection cites that very confirmation. Filing after the decision cannot qualify. A case history that cannot reconstruct the decision snapshot requires a fresh selection or the actual historical case. A new eligible destination requires reconsideration. [Eligibility and decision evidence](../AnswerableCare/CareUnderPressure.lean) · [Omitted routes, late evidence and three-way selection](../AnswerableCare/PressureCases.lean)
+
 ## Where the proofs end
 
 The directory, provenance records and case history are externally authenticated inputs. A verifier must obtain independent receiving information. A trusted identifier alone cannot establish that the underlying record is honest. Confirmations and route reviews carry issue and filing dates. Late-entered core financial records require the snapshot actually available at the time for a historical reconstruction.
 
-The approval check applies Answerable Care's rights, reasons and mandate rules to an already-adjudicated award. It screens a proposal and one optional alternate. Reservations, dispatch, crash recovery and duplicate prevention across separate live payment attempts belong to the executing payment system. A positive result records eligibility for approval under the supplied evidence. An award may still be owed after a shelter deadline passes. The schedule retains that missed opportunity even if the office can approve a later payment. Receiving records establish credit. Establishing whether the person could use it requires separate evidence. The cases use fictional amounts and offices.
+The approval check applies Answerable Care's rights, reasons and mandate rules to an already-adjudicated award. Candidate completeness is relative to the authoritative file supplied for the case. Authenticating the file and detecting withheld external records are responsibilities of the host. Reservations, dispatch, crash recovery and duplicate prevention across separate live payment attempts belong to the executing payment system. A positive result records eligibility for approval under the supplied evidence. An award may still be owed after a shelter deadline passes. The schedule retains that missed opportunity even if the office can approve a later payment. Receiving records establish credit. Establishing whether the person could use it requires separate evidence. The cases use fictional amounts and offices.
 
 ## Reproduction
 

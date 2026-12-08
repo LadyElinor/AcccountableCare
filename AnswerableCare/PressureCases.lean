@@ -162,8 +162,8 @@ theorem an_alternate_can_advance_while_the_original_objection_stays_owned :
 theorem competing_verified_routes_require_one_selection :
     let book := (file.record verified).record otherVerified
     let result := examine owing book 2 appeal (some alternate)
-    nominationOf result = some (.chooseOne direction alternate) ∧
-    assigned result 3 (.selectOne direction alternate) (.byTime 3) ∧
+    nominationOf result = some (.chooseOne [direction,alternate]) ∧
+    assigned result 3 (.selectOne [direction,alternate]) (.byTime 3) ∧
     assigned result 3 (.seekApproval direction) (.byTime 3) = false ∧
     assigned result 3 (.seekApproval alternate) (.byTime 3) = false := by decide
 
@@ -198,14 +198,62 @@ theorem approval_requires_the_same_payment_grounds_and_a_live_exact_mandate :
 
 theorem two_verified_routes_need_a_recorded_choice_before_approval :
     let book := (file.record verified).record otherVerified
-    let choice : Selection := ⟨direction,alternate,alternate,2,91⟩
+    let choice : Selection := ⟨[(direction,verified),(alternate,otherVerified)],alternate,2,91⟩
     let grant := mandate alternate
     let approve := fun selected => mayApprove owing 3 appeal book (window 2) (some alternate)
       (grounds alternate) (some {grant with selection := selected})
     approve none = false ∧ approve (some choice) = true ∧
-    approve (some {choice with first := alternate}) = false ∧
+    approve (some {choice with considered := [(alternate,otherVerified),(alternate,otherVerified)]}) = false ∧
     approve (some {choice with chosen := direction}) = false ∧
     approve (some {choice with decidedAt := 3}) = false := by decide
+
+private def approveChoice (s : Duty.Case) (book : RouteFile) (now : Tick)
+    (request chosen : Instruction) (hint : Option Instruction) (choice : Option Selection) : Bool :=
+  mayApprove s s.payer {appeal with instruction := request} book (window now) hint (grounds chosen)
+    (some {(mandate chosen) with selection := choice})
+
+theorem omitting_a_verified_alternative_cannot_unlock_either_destination :
+    let both := (file.record verified).record otherVerified
+    approveChoice owing both 2 direction direction (some alternate) none = false ∧
+    approveChoice owing both 2 direction direction none none = false ∧
+    approveChoice owing both 2 alternate alternate none none = false ∧
+    nominationOf (examine owing both 2) = some (.chooseOne [direction, alternate]) := by decide
+
+theorem a_choice_requires_its_evidence_to_have_been_filed_by_the_decision :
+    let delayed := confirmation alternate 18 1 3 7
+    let both := (file.record verified).record delayed
+    let choice : Selection := ⟨[(direction,verified),(alternate,delayed)],alternate,1,91⟩
+    let approve := fun selected => approveChoice owing both 3 direction alternate none (some selected)
+    approve choice = false ∧
+    approve {choice with decidedAt := 3} = true ∧
+    approve {choice with decidedAt := 3, considered := [(direction,verified),(alternate,otherVerified)]} = false ∧
+    approve {choice with decidedAt := 3, considered := [(direction,delayed),(alternate,verified)]} = false := by decide
+
+theorem later_clearance_and_a_later_balance_cannot_validate_an_earlier_selection :
+    let both := (contested.record otherVerified).recordReview owing (ruling .dismiss 3)
+    let choice : Selection := ⟨[(direction,verified),(alternate,otherVerified)],direction,2,91⟩
+    let approve := fun s sel => approveChoice s both 4 direction direction none (some sel)
+    let noEarlyBalance := credit initial 4 15 0
+    approve owing choice = false ∧ approve owing {choice with decidedAt := 3} = true ∧
+    approve noEarlyBalance {choice with decidedAt := 3} = false ∧
+    approve noEarlyBalance {choice with decidedAt := 4} = true := by decide
+
+theorem all_three_candidates_require_exact_coverage_regardless_of_order_or_duplicates :
+    let third : Instruction := {direction with destination := 97}
+    let thirdReport := confirmation third 18 3 3 7
+    let book := (((file.recordOrigin ⟨third.route,13,0⟩).record thirdReport).record otherVerified).record verified
+    let duplicate := {verified with recordId := 61}
+    let reordered := (((file.recordOrigin ⟨third.route,13,0⟩).record verified).record otherVerified).record thirdReport
+    let options := [(third,thirdReport),(direction,verified),(alternate,otherVerified)]
+    let choice : Selection := ⟨options,third,3,92⟩
+    let approve := fun b sel => approveChoice owing b 4 direction third (some alternate) (some sel)
+    nominationOf (examine owing (book.record duplicate) 4) = some (.chooseOne [direction,alternate,third]) ∧
+    approve book choice = true ∧ approve reordered choice = true ∧
+    approve book {choice with considered := options.drop 1} = false ∧
+    approve book {choice with considered := (third,thirdReport) :: options} = false ∧
+    approve book {choice with decidedAt := 2} = false ∧
+    approveChoice owing book 4 direction alternate none
+      (some ⟨[(direction,verified),(alternate,otherVerified)],alternate,2,93⟩) = false := by decide
 
 theorem an_existing_mandate_is_rechecked_against_later_evidence :
     let yes := file.record verified
