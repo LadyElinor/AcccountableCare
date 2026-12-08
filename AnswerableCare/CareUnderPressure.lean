@@ -226,19 +226,71 @@ private theorem ready_requires_verified (s : Duty.Case) (f : RouteFile) (i : Ins
       by_cases remainder : i.amount = s.award.amount - n <;> cases status : routeStatus f i now <;>
       simp_all [screen]
 
+private def insertCandidate (i : Instruction) : List Instruction → List Instruction
+  | [] => [i]
+  | j :: rest =>
+    if i == j then j :: rest
+    else if i.destination < j.destination then i :: j :: rest
+    else j :: insertCandidate i rest
+
+/-- Enumerate confirmations retained in this file. Historical eligibility is
+recomputed from the dated balance, challenges, origins and verification term.
+All ready instructions for one award have the same unpaid amount, so destination
+orders the distinct instructions canonically. -/
+def eligibleInstructions (s : Duty.Case) (f : RouteFile) (now : Tick) : List Instruction :=
+  let recorded := f.reports.filterMap fun r =>
+    match r.statement with
+    | .confirmation i _ _ => some i
+    | .challenge _ => none
+  let ready := recorded.filter fun i => i.award == s.award && screen s f i now == .readyForApproval
+  ready.foldr insertCandidate []
+
+private theorem mem_insertCandidate (x i : Instruction) (xs : List Instruction) :
+    x ∈ insertCandidate i xs ↔ x = i ∨ x ∈ xs := by
+  induction xs with
+  | nil => simp [insertCandidate]
+  | cons j rest ih =>
+    by_cases same : i = j
+    · subst j; simp [insertCandidate]
+    · by_cases earlier : i.destination < j.destination <;>
+        simp [insertCandidate, same, earlier, ih, or_left_comm]
+
+private theorem mem_candidatesFold (x : Instruction) (xs : List Instruction) :
+    x ∈ xs.foldr insertCandidate [] ↔ x ∈ xs := by
+  induction xs with
+  | nil => simp
+  | cons j rest ih => simp [mem_insertCandidate, ih]
+
+/-- Every verified instruction for this award that covers its positive
+outstanding balance appears in the list used for approval. This quantifies
+over the authoritative file, independently of any caller's candidate list. -/
+theorem verified_remainder_is_considered (s : Duty.Case) (f : RouteFile) (i : Instruction) (now received : Nat)
+    (scope : i.award = s.award) (balance : Duty.netBalance s = .agreed received)
+    (owing : received < s.award.amount) (amount : i.amount = s.award.amount - received)
+    (verified : routeStatus f i now = .verified) : i ∈ eligibleInstructions s f now := by
+  have confirmsOne : f.reports.any (fun r => confirms f.origins i r now) = true := by
+    unfold routeStatus at verified
+    split at verified
+    · contradiction
+    · split at verified <;> simp_all
+  obtain ⟨r, present, evidence⟩ := List.any_eq_true.mp confirmsOne
+  unfold eligibleInstructions
+  rw [mem_candidatesFold, List.mem_filter]
+  refine ⟨List.mem_filterMap.mpr ⟨r, present, ?_⟩, ?_⟩
+  · cases statement : r.statement with
+    | challenge _ => simp [confirms, statement] at evidence
+    | confirmation named expires basis =>
+      cases basis <;> simp_all [confirms]
+  · simp [screen, scope, balance, amount, verified, Nat.ne_of_lt owing, Nat.not_lt_of_ge (Nat.le_of_lt owing)]
+
 inductive Nomination where
-  | noCandidate | submit (instruction : Instruction) | chooseOne (first second : Instruction)
+  | noCandidate | submit (instruction : Instruction) | chooseOne (candidates : List Instruction)
   deriving DecidableEq, Repr
 
-/-- One assessment can nominate one instruction. Competing verified routes
-require an explicit choice. An alternate must belong to this award. -/
-private def nominate (i : Instruction) (primary : PaymentStep)
-    (alternate : Option (Instruction × PaymentStep)) : Nomination :=
-  match primary, alternate with
-  | .readyForApproval, some (other,.readyForApproval) => .chooseOne i other
-  | .readyForApproval, _ => .submit i
-  | _, some (other,.readyForApproval) => .submit other
-  | _, _ => .noCandidate
+private def nominate : List Instruction → Nomination
+  | [] => .noCandidate
+  | [i] => .submit i
+  | a :: b :: more => .chooseOne (a :: b :: more)
 
 structure Window where
   now : Tick
@@ -270,7 +322,7 @@ inductive Action where
   | establishBalance | reconcileExcess | correctAmount (i : Instruction) | verifyRoute (i : Instruction)
   | reviewChallenge (check : RouteCheck) | checkTip (check : RouteCheck)
   | seekAlternative | seekApproval (i : Instruction)
-  | selectOne (first second : Instruction)
+  | selectOne (candidates : List Instruction)
   deriving DecidableEq, Repr
 
 structure Assignment where
@@ -313,7 +365,7 @@ private def pendingChallenge (f : RouteFile) (now : Tick) (r : RouteCheck) : Boo
 
 private def nominationWork (first : PaymentStep) : Nomination → List Action
   | .submit j => [.seekApproval j]
-  | .chooseOne a b => [.selectOne a b]
+  | .chooseOne candidates => [.selectOne candidates]
   | .noCandidate => if first == .checkRoute || first == .challengedRoute then [.seekAlternative] else []
 
 private def respond (s : Duty.Case) (f : RouteFile) (i : Instruction) (alternative : Option Instruction)
@@ -321,7 +373,7 @@ private def respond (s : Duty.Case) (f : RouteFile) (i : Instruction) (alternati
   let first := screen s f i w.now
   let alt := (alternative.filter (fun j => j.award == s.award && j.destination != i.destination)).map
     (fun j => (j,screen s f j w.now))
-  let nomination := nominate i first alt
+  let nomination := nominate (eligibleInstructions s f w.now)
   let checks := paymentWork i first ++ alt.toList.flatMap (fun (j,step) => paymentWork j step)
   let actions := checks.eraseDups ++ nominationWork first nomination
   let timing := schedule s w
@@ -332,8 +384,8 @@ private def respond (s : Duty.Case) (f : RouteFile) (i : Instruction) (alternati
       (⟨s.inquiryOwner,action,timing⟩ : Assignment))
   ⟨first,alt,nomination,payerWork ++ reviewWork,Duty.jobs s w.now⟩
 
-/-- Screen both directions against the same dated balance and automatically
-assign the resulting work. A foreign claim reveals no case or payer details. -/
+/-- Screen proposed directions and assign work. Nominations use all eligible
+instructions in the file, including any absent from the appeal. -/
 def assess (s : Duty.Case) (acting : Office) (a : Appeal) (f : RouteFile)
     (w : Window) (alternative : Option Instruction := none) : Outcome := Id.run do
   if a.instruction.award != s.award then return .foreignAward
@@ -350,9 +402,10 @@ structure PaymentGrounds where
   reasons : Judgment.Reasons
   deriving DecidableEq, Repr
 
+/-- The decision cites the exact confirmation for each considered instruction.
+The external case file supplies the authoritative records and their dates. -/
 structure Selection where
-  first : Instruction
-  second : Instruction
+  considered : List (Instruction × RouteCheck)
   chosen : Instruction
   decidedAt : Tick
   recordId : Nat
@@ -364,21 +417,45 @@ structure PaymentMandate where
   selection : Option Selection := none
   deriving DecidableEq, Repr
 
-private def chosenForApproval (n : Nomination) (g : PaymentMandate) (now : Tick) : Bool :=
+/-- A dated selection has one independently filed confirmation per candidate.
+Recheck the complete set against the case as of the decision. An absent
+historical snapshot requires a new decision or the actual snapshot. -/
+def Selection.supportedAtDecision (choice : Selection) (s : Duty.Case) (f : RouteFile) : Bool :=
+  (caseAt s choice.decidedAt).any fun historical =>
+    (choice.considered.map Prod.fst).Perm (eligibleInstructions historical f choice.decidedAt) &&
+    choice.considered.all (fun (i, r) =>
+      f.reports.contains r && confirms f.origins i r choice.decidedAt)
+
+theorem supported_selection_has_dated_evidence (choice : Selection) (s : Duty.Case) (f : RouteFile)
+    (supported : choice.supportedAtDecision s f = true) :
+    ∃ historical, caseAt s choice.decidedAt = some historical ∧
+      (choice.considered.map Prod.fst).Perm (eligibleInstructions historical f choice.decidedAt) ∧
+      ∀ pair ∈ choice.considered, pair.2 ∈ f.reports ∧ confirms f.origins pair.1 pair.2 choice.decidedAt = true := by
+  cases h : caseAt s choice.decidedAt with
+  | none => simp [Selection.supportedAtDecision, h] at supported
+  | some historical =>
+    simpa [Selection.supportedAtDecision, h, Bool.and_eq_true_iff, List.all_eq_true] using supported
+
+def selectionAllows (s : Duty.Case) (f : RouteFile) (candidates : List Instruction)
+    (g : PaymentMandate) (now : Tick) (choice : Selection) : Bool :=
+  candidates.contains g.instruction && choice.chosen == g.instruction &&
+    (choice.considered.map Prod.fst).Perm candidates &&
+    g.mandate.first ≤ choice.decidedAt && choice.decidedAt ≤ now &&
+    choice.supportedAtDecision s f
+
+private def chosenForApproval (s : Duty.Case) (f : RouteFile) (n : Nomination)
+    (g : PaymentMandate) (now : Tick) : Bool :=
   match n with
   | .noCandidate => false
   | .submit i => i == g.instruction
-  | .chooseOne a b =>
-    (g.instruction == a || g.instruction == b) && g.selection.any (fun choice =>
-      ((choice.first == a && choice.second == b) || (choice.first == b && choice.second == a)) &&
-      choice.chosen == g.instruction && g.mandate.first ≤ choice.decidedAt && choice.decidedAt ≤ now)
+  | .chooseOne candidates => g.selection.any (selectionAllows s f candidates g now)
 
 def mayApprove (s : Duty.Case) (acting : Office) (a : Appeal) (f : RouteFile) (w : Window)
     (alternative : Option Instruction) (grounds : PaymentGrounds) (grant : Option PaymentMandate) : Bool := Id.run do
   let some result := (assess s acting a f w alternative).assessment? | return false
   let some g := grant | return false
   let proposal := g.mandate.approved
-  return chosenForApproval result.nomination g w.now && g.instruction == grounds.instruction &&
+  return chosenForApproval s f result.nomination g w.now && g.instruction == grounds.instruction &&
     proposal.forCase == s.award.caseId && (proposal.act == .authorize || proposal.act == .routineCare) &&
     Judgment.mayProceed ⟨acting,proposal,w.now⟩ grounds.evidence grounds.reasons (some g.mandate)
 
@@ -387,6 +464,51 @@ theorem nomination_alone_cannot_supply_a_mandate (s : Duty.Case) (o : Office) (a
     mayApprove s o a f w alt grounds none = false := by
   unfold mayApprove
   cases (assess s o a f w alt).assessment? <;> rfl
+
+theorem mayApprove_implies_authorized (s : Duty.Case) (o : Office) (a : Appeal)
+    (f : RouteFile) (w : Window) (alt : Option Instruction) (grounds : PaymentGrounds)
+    (g : PaymentMandate) (approved : mayApprove s o a f w alt grounds (some g) = true) :
+    g.mandate.approved.forCase = s.award.caseId ∧
+    Judgment.authorized ⟨o, g.mandate.approved, w.now⟩ g.mandate = true := by
+  unfold mayApprove at approved
+  cases h : (assess s o a f w alt).assessment? with
+  | none => simp [h, Id.run] at approved
+  | some result =>
+    simp [h, Id.run, Judgment.mayProceed, Bool.and_eq_true_iff] at approved
+    exact ⟨approved.1.1.2, approved.2.2⟩
+
+/-- Changing the optional hint can change assigned follow-up, but cannot
+remove an approval candidate or change payment eligibility. -/
+theorem approval_independent_of_alternate_hint (s : Duty.Case) (o : Office) (a : Appeal)
+    (f : RouteFile) (w : Window) (alt : Option Instruction) (grounds : PaymentGrounds)
+    (grant : Option PaymentMandate) :
+    mayApprove s o a f w alt grounds grant = mayApprove s o a f w none grounds grant := by
+  unfold mayApprove assess
+  by_cases scope : a.instruction.award = s.award
+  · cases dated : caseAt s w.now with
+    | none => simp [scope, dated, Id.run]
+    | some current =>
+      by_cases payer : o = current.payer <;> by_cases file : f.award = current.award <;>
+        simp [scope, dated, payer, file, Id.run, Outcome.assessment?, respond]
+  · simp [scope, Id.run]
+
+theorem competing_approval_requires_supported_choice (s : Duty.Case) (o : Office) (a : Appeal)
+    (f : RouteFile) (w : Window) (alt : Option Instruction) (grounds : PaymentGrounds)
+    (g : PaymentMandate) (result : Assessment) (candidates : List Instruction)
+    (assessed : (assess s o a f w alt).assessment? = some result)
+    (competing : result.nomination = .chooseOne candidates)
+    (approved : mayApprove s o a f w alt grounds (some g) = true) :
+    ∃ choice, g.selection = some choice ∧ choice.chosen = g.instruction ∧
+      (choice.considered.map Prod.fst).Perm candidates ∧ choice.decidedAt ≤ w.now ∧
+      choice.supportedAtDecision s f = true := by
+  cases picked : g.selection with
+  | none => simp [mayApprove, assessed, Id.run, competing, chosenForApproval, picked] at approved
+  | some choice =>
+    simp [mayApprove, assessed, Id.run, competing, chosenForApproval, picked, selectionAllows,
+      Bool.and_eq_true_iff] at approved
+    obtain ⟨⟨⟨⟨policy, _⟩, _⟩, _⟩, _⟩ := approved
+    obtain ⟨⟨⟨⟨⟨_, chosen⟩, considered⟩, _⟩, timely⟩, basis⟩ := policy
+    exact ⟨choice, rfl, chosen, considered, timely, basis⟩
 
 theorem forwarding_and_claimed_urgency_cannot_change_the_plan (s : Duty.Case) (o : Office)
     (a : Appeal) (f : RouteFile) (w : Window) (alt : Option Instruction) (newSender : Nat) (urgent : Bool) :
