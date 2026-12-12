@@ -67,3 +67,22 @@ Two optional cross-project theorems import the actual upstream definitions. The 
 ```sh
 python3 verify.py --bridges /path/to/unfinished-commonwealth/formal /path/to/BAB4L0N/formal
 ```
+
+## Optional cross-check with GeometricReasoner
+
+Use sibling checkouts named `AcccountableCare`, `GeometricReasoner` (0.2.0),
+`unfinished-commonwealth` and `BAB4L0N`. From this repository run
+
+```sh
+PYTHONPATH="../GeometricReasoner:../unfinished-commonwealth:../BAB4L0N" python3 bridges/check_opportunity.py
+```
+
+The bridge runs the actual Lean ledger and the two optional Python reviewers
+on eight synthetic examples. Each line gives the case, ledger state, Commonwealth
+opportunity finding and Babalon correction finding. The bridge supplies one
+fixed resolution covering sources 1 and 2. An exact duplicate leaves it in
+force. A distinct third source reopens the dispute. Both consumers receive
+the active evidence after this explicit projection. A positive-only rule
+leaves its consequence Unknown on missing or exclusively negative evidence.
+This checks examples of agreement. The ledger retains responsibility for dated
+resolution semantics. The bridge sits outside the default Lean build.
