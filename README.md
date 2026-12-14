@@ -4,6 +4,16 @@
 
 What does an office still owe after the person who reported harm goes home? If the receiving register says that a payment arrived, the office can establish the amount credited. The person alone can volunteer an account of what that payment meant to them. An access problem, an unpaid balance and a defect in the underlying rule each have their own follow-up.
 
+## Before an award, check what the office measured
+
+Two applicants have no recorded visits. One had no need for the service. The other could never reach it. Giving equal treatment to equal assessments leaves a question open. How did the office establish need?
+
+[The intake example](AnswerableCare/Intake.lean) adds an optional first step to `Standing.basicCareResponse`. On a request for help, use `Intake.respond` with the person, case and revision of the request. Past spending and visits may prompt questions. Changing either leaves the response unchanged with the same individual finding. Missing, disputed, future, expired or mismatched findings route the request to office review. The last day of validity is included. The two applicants can receive different responses on current evidence. A finding of ineligibility still calls for reasons and an appeal.
+
+**Office procedure.** Ask privately about barriers to access. Record the basis of the finding and give the applicant a way to correct its interpretation outside the originating office. Assign a reviewer and protect the earliest useful deadline, urgent help and existing entitlements. Recheck disputed decisions that used the same assumption. Never demand a new assessment as a condition for paying an established award.
+
+Lean can check the supplied scope, dates and dispute flag. It cannot tell whether an assessor silently reused the same proxy or an applicant could reach the reviewer. Test that separately by reviewing cases of zero use with people who tried to obtain service. The example takes its motivation from [Obermeyer and colleagues on spending and illness](https://pubmed.ncbi.nlm.nih.gov/31649194/). It makes no clinical or eligibility finding.
+
 ## A case you can run
 
 An office owes a person 100 units. The person accepts the award, declines conversation and leaves. The case opens with a paying office, an independent reviewer and a third office that handles overdue work. The review is due at tick 10. These scenarios use the same starting case. [Worked cases](AnswerableCare/Cases.lean)
