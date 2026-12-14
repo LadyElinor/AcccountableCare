@@ -1,5 +1,6 @@
 import AnswerableCare.PublicRecord
 import AnswerableCare.Standing
+import AnswerableCare.Intake
 import AnswerableCare.Duty
 import AnswerableCare.Judgment
 import AnswerableCare.Practice

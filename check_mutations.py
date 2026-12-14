@@ -19,6 +19,19 @@ class Mutation:
 
 
 MUTATIONS = (
+    Mutation("Zero use alone cannot justify refusal", "Intake",
+             "| none => .needsReview",
+             "| none => if f.pastVisits == some 0 then .ineligible else .needsReview",
+             "Intake.respond ⟨7,42,2⟩ 6 ⟨false,false,false,true⟩ ⟨some 0,some 0,none,false⟩ == .reviewWithOffice"),
+    Mutation("An earlier assessment cannot decide a revised request", "Intake",
+             "r.request == q && ", "",
+             """let f : Intake.File := ⟨none,none,some ⟨⟨7,42,1⟩,4,6,.ineligible⟩,false⟩
+                Intake.assessedNeed ⟨7,42,2⟩ 6 f == .needsReview"""),
+    Mutation("A disputed assessment requires review", "Intake",
+             " && !f.disputed", "",
+             """let q : Intake.Request := ⟨7,42,2⟩
+                let f : Intake.File := ⟨none,none,some ⟨q,4,6,.ineligible⟩,true⟩
+                Intake.assessedNeed q 6 f == .needsReview"""),
     Mutation("A signature cannot override a penalty for declining", "Standing",
              " && preservesOwedHelp c.terms", "",
              """let c := {contact 42 1 10 with terms := .owed ⟨true,false⟩}
@@ -120,7 +133,7 @@ MUTATIONS = (
                 !(CareUnderPressure.mayApprove PressureCases.owing 3 PressureCases.appeal book (PressureCases.window 3) none (PressureCases.grounds alt) grant)"""),
 )
 
-CORE = ("Ledger", "Standing", "Duty", "Judgment", "Practice", "PublicRecord", "Cases")
+CORE = ("Ledger", "Standing", "Intake", "Duty", "Judgment", "Practice", "PublicRecord", "Cases")
 ORDER = (*CORE, "CareUnderPressure", "PressureCases")
 COMMAND = re.compile(
     r"^(?:@\[[^\n]*?\]\s+)?(?:private\s+)?"
