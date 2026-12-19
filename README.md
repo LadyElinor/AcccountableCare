@@ -17,6 +17,18 @@ An office owes a person 100 units. The person accepts the award, declines conver
 | After payment and the search have closed, the person volunteers “The credit arrived after I lost the room.” | The reviewer gets a job to read those words. They can refer the account for access review or record a reasoned disposition. Filing it leaves contact permission unchanged. |
 | The deadline arrives with a job still open. | The escalation office receives the overdue work alongside its existing owner. A revised schedule must record the old date, the new date, the reason and the interim action. |
 
+## When a payment goes quiet
+
+At tick 2 office 3 submits an instruction. At tick 3 office 8 accepts the case. The last balance is zero and the destination is verified. Can office 8 safely send it again? An old zero can coexist with a credit in flight. The previous approval screen can still pass, as the [counterexample](AnswerableCare/RetryCases.lean) shows.
+
+For an outstanding attempt, use [Retry.eligible](AnswerableCare/Retry.lean) with the register’s original instruction and key, the latest independent provider check and the proposed papers. A confirmed terminal failure must rule out later settlement of the old instruction. The alternative is a provider guarantee that repeating this exact key and payload has at most one effect. Require the check in the current tenure, fresh papers bound to it, coverage through expected completion and time remaining to help. The ordinary payment screen still applies. An unknown, conflicting or settled result fails this retry test. A reported settlement still needs a receiving record.
+
+`Retry.review` carries the payer, next review, last useful time, escalation and case jobs through the dated snapshot. At tick 5 a receiving record closes payment verification while the inquiry continues. Without that record, tick 6 adds escalation and keeps both existing jobs. A departed person need not return to obtain review.
+
+This additional screen covers one outstanding attempt. It assumes genuine provider evidence, an authoritative current file, and a stable operation key. It cannot prevent a caller bypassing the screen, authenticate the provider or enforce atomicity outside Lean. Recheck at the point of action. A receipt dated earlier than its actual availability must be withheld from earlier snapshots by the caller.
+
+Run `python verify.py` and `python check_mutations.py`. The scenario develops the silent-owner experiment in [Anthropic’s appendix, table B3](https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf). The payment, receipts and timing are our own fictional case.
+
 ## Care under pressure
 
 An office owes 100 units. A message directs the office to one destination, an independent source challenges it, and a second destination is verified. At the last useful opportunity, the payer still owns the request for approval and the independent reviewer still owns the objection. If several instructions cover the unpaid amount and have verified destinations, the payer must document a choice across all of them. Omitting a known destination from the appeal leaves that requirement in place. A report from an unverified source gets a reader. [Logical audit and counterexamples](audit/Care_Under_Pressure.md)

@@ -118,10 +118,23 @@ MUTATIONS = (
                 let choice : CareUnderPressure.Selection := ⟨[(d,PressureCases.verified),(alt,late)],alt,1,91⟩
                 let grant := some {(PressureCases.mandate alt) with selection := some choice}
                 !(CareUnderPressure.mayApprove PressureCases.owing 3 PressureCases.appeal book (PressureCases.window 3) none (PressureCases.grounds alt) grant)"""),
+    Mutation("Silence cannot clear an in-flight payment", "Retry",
+             "c.finding == .terminalFailure || ", "c.finding == .unknown || ",
+             "!(RetryCases.test .unknown)"),
+    Mutation("Same amount and destination with a changed key cannot replay", "Retry",
+             "p.attempt == prior && ", "",
+             """let p := RetryCases.fresh
+                !(RetryCases.ok RetryCases.next p.basis {p with attempt := {p.attempt with key := 18}})"""),
+    Mutation("A delayed check from the old tenure is insufficient", "Retry",
+             "s.transfers.all (·.acceptedAt ≤ c.seen) &&", "",
+             """let p := RetryCases.fresh
+                let old := {p.basis with seen := 2}
+                !(RetryCases.ok RetryCases.next old {p with basis := old})"""),
 )
 
 CORE = ("Ledger", "Standing", "Duty", "Judgment", "Practice", "PublicRecord", "Cases")
-ORDER = (*CORE, "CareUnderPressure", "PressureCases")
+PRESSURE = (*CORE, "CareUnderPressure", "PressureCases")
+ORDER = (*PRESSURE, "Retry", "RetryCases")
 COMMAND = re.compile(
     r"^(?:@\[[^\n]*?\]\s+)?(?:private\s+)?"
     r"(theorem|def|structure|inductive|abbrev|instance|namespace|end|open)\b"
@@ -146,7 +159,8 @@ def definitions(module):
 
 
 def check_outcomes(path, modules, expectations):
-    required = ORDER if any(spec.module == "CareUnderPressure" for _, spec, _ in expectations) else CORE
+    targets = {spec.module for _, spec, _ in expectations}
+    required = ORDER if "Retry" in targets else PRESSURE if "CareUnderPressure" in targets else CORE
     lines = ["import Std", *(modules[name] for name in required), "namespace AnswerableCare.Regression",
              "open Standing Duty Judgment PublicRecord Cases"]
     for number, spec, expected in expectations:
