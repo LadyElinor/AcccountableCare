@@ -104,3 +104,15 @@ the active evidence after this explicit projection. A positive-only rule
 leaves its consequence Unknown on missing or exclusively negative evidence.
 This checks examples of agreement. The ledger retains responsibility for dated
 resolution semantics. The bridge sits outside the default Lean build.
+
+### Adversarial notice disposition
+
+`AnswerableCare.SafetyDisposition` separates receipt, pending review, mutable
+work status and authenticated independent disposition. An unknown or disputed
+notice remains outstanding absent an exact, live disposition. Merely marking
+work resolved, reusing a stale disposition, or assigning the same reviewer twice
+does not clear it. A reasoned disposition, distinct offices independent of the
+duty owner, authority concurrence, a validity window and nonretaliation are
+explicit conditions. These are formal, conditional obligations, not proof of
+authentication, genuine organizational independence, an allegation, or real
+protection of a reporting person. No claim of implementation is made here.
