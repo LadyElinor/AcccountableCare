@@ -127,3 +127,9 @@ retaliation cannot discharge the outstanding duty. Review deadlines create
 work; overdue unresolved notices do not automatically grant permission.
 These are conditional proof obligations, not evidence that particular
 recipients received care or particular reviewers were independent.
+
+## Reconstructing consequential decisions
+
+[Review standard and worked example](DECISION_REVIEW.md) · [Offline evidence check](decision_review.py)
+
+Use this alongside SafetyNotice, Retry and CareUnderPressure. Preserve the claimant’s refusal of further conversation. The office retains responsibility for checking the outcome.
