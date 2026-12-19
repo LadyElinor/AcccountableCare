@@ -8,3 +8,5 @@ import AnswerableCare.CareUnderPressure
 import AnswerableCare.PressureCases
 import AnswerableCare.Retry
 import AnswerableCare.RetryCases
+
+import AnswerableCare.SafetyNotice

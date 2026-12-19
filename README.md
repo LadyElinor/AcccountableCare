@@ -17,6 +17,12 @@ An office owes a person 100 units. The person accepts the award, declines conver
 | After payment and the search have closed, the person volunteers “The credit arrived after I lost the room.” | The reviewer gets a job to read those words. They can refer the account for access review or record a reasoned disposition. Filing it leaves contact permission unchanged. |
 | The deadline arrives with a job still open. | The escalation office receives the overdue work alongside its existing owner. A revised schedule must record the old date, the new date, the reason and the interim action. |
 
+## A safety notice that remains open
+
+[SafetyNotice](AnswerableCare/SafetyNotice.lean) models an objection as work owed by an office, not as a proven allegation. Receipt is not conditional on continuing employment, consent to publicity or further contact. An accepted reviewer handoff preserves the notice, deadline, duty owner and escalation office; refusing a transfer leaves responsibility where it is. A material unresolved objection stays a high-risk act, and retaliation defeats the local screen. Materiality and independence must be assessed on evidence; the model neither determines truth nor creates external legal authority.
+
+This extends the standing and pressure cases in light of [Nanda’s account](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development) and the [December 16 complaint](https://nmdoj.gov/wp-content/uploads/1-Filed-Complaint-12.16.2026-1.pdf), whose requested whistleblower protections are not a court finding.
+
 ## When a payment goes quiet
 
 At tick 2 office 3 submits an instruction. At tick 3 office 8 accepts the case. The last balance is zero and the destination is verified. Can office 8 safely send it again? An old zero can coexist with a credit in flight. The previous approval screen can still pass, as the [counterexample](AnswerableCare/RetryCases.lean) shows.
