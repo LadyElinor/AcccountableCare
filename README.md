@@ -116,3 +116,14 @@ duty owner, authority concurrence, a validity window and nonretaliation are
 explicit conditions. These are formal, conditional obligations, not proof of
 authentication, genuine organizational independence, an allegation, or real
 protection of a reporting person. No claim of implementation is made here.
+
+### Outcome integrity and the cost of unresolved review
+
+`AnswerableCare.OutcomeIntegrity` treats a favorable proxy score, an exact
+receiving record, verified usable delivery, declared independence, and
+protected recipient testimony as different conditions. A high score, partial
+delivery, changed objective or successor manifest, conflicted source, or
+retaliation cannot discharge the outstanding duty. Review deadlines create
+work; overdue unresolved notices do not automatically grant permission.
+These are conditional proof obligations, not evidence that particular
+recipients received care or particular reviewers were independent.

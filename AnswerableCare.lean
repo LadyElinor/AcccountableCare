@@ -12,3 +12,5 @@ import AnswerableCare.RetryCases
 import AnswerableCare.SafetyNotice
 
 import AnswerableCare.SafetyDisposition
+
+import AnswerableCare.OutcomeIntegrity
