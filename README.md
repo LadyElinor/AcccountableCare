@@ -130,6 +130,11 @@ recipients received care or particular reviewers were independent.
 
 ## Reconstructing consequential decisions
 
-[Review standard and worked example](DECISION_REVIEW.md) · [Offline evidence check](decision_review.py)
+[Review standard and worked example](DECISION_REVIEW.md) · [Evidence check](decision_review.py)
+
+Run `python3 verify.py --review packet.json` to inspect a case without executing it. Generate a sample with `python3 decision_review.py --example > packet.json`. See the guide for limits.
+
+[Lean model](AnswerableCare/DecisionReview.lean) — Eligibility in the existing Retry model requires a matching attempt, a timely check and an admissible finding. Conflict blocks retry. These theorems concern the model. They do not verify the Python parser.
+
 
 Use this alongside SafetyNotice, Retry and CareUnderPressure. Preserve the claimant’s refusal of further conversation. The office retains responsibility for checking the outcome.

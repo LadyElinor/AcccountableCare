@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
@@ -61,7 +62,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridges", nargs=2, metavar=("COMMONWEALTH_FORMAL", "BABALON_FORMAL"),
                         help="also check the two proofs against built project directories")
+    parser.add_argument("--review", metavar="PACKET", help="review evidence and exit")
     args = parser.parse_args()
+    if args.review is not None:
+        if args.bridges is not None:
+            parser.error("--review cannot replace bridge verification")
+        from decision_review import read_review
+        try:
+            print(json.dumps(read_review(args.review), indent=2, sort_keys=True))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return
+    subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+                   cwd=ROOT, check=True)
+
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     anchors = json.loads((SOURCES / "anchors.json").read_text())["sources"]
     claims, sayings, readings = [table(f"{name}.tsv") for name in ("principles", "proverbs", "readings")]
