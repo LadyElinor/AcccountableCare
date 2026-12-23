@@ -77,6 +77,8 @@ def main():
                    cwd=ROOT, check=True)
 
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    from cascade_care import verify as verify_cascade_care
+    verify_cascade_care()
     anchors = json.loads((SOURCES / "anchors.json").read_text())["sources"]
     claims, sayings, readings = [table(f"{name}.tsv") for name in ("principles", "proverbs", "readings")]
     expected = anchors["pearls"]["ids"] + [a["id"] for a in anchors["covenant"]["articles"]]
