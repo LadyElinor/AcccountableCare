@@ -15,3 +15,4 @@ import AnswerableCare.SafetyDisposition
 
 import AnswerableCare.OutcomeIntegrity
 import AnswerableCare.DecisionReview
+import AnswerableCare.CascadeTransfer
